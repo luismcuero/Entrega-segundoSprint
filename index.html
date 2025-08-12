@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse</title>
+    <link href="https://fonts.cdnfonts.com/css/astron" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+     <!-- AQUI MI HEADER -->
+     <header>   
+        <div class="back">
+            <div class="menu container">
+                <div class="header">
+                    <img src="img/borcelle4.png" class="logo1">
+                </div>     
+                <a href="index.html" class="Logo">Educonnect</a>
+                <input type="checkbox" id="menu"/>
+                <label for="menu">
+                    <img src="img/logo.png" alt="menu" class="menu-icono">
+                </label>
+                <nav class="navbar">
+                    <ul>
+                        <li><a href="inicio.html">Inicio</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                        <li><a href="grupos.html">Grupos</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="perfil.html">Perfil</a></li>
+                        <li><a href="logout.html">Cerrar sesión</a></li>
+                    </ul>              
+                </nav>
+            </div>
+        </div>
+    </header>  
+
+    <!-- ESTE ES MI MAIN -->
+    <main class="form-container">
+        <h2>Registrarse</h2>
+        <form id="registroForm" method="POST">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="correo">Correo institucional</label>
+            <input type="email" id="correo" name="correo"
+                   placeholder="usuario@educonnect.edu.co"
+                   required>
+
+            <label for="rol">Selecciona tu rol</label>
+            <select id="rol" name="rol" required>
+                <option value="">Seleccionar rol --</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="docente">Docente</option>
+                <option value="investigador">Investigador</option>  
+            </select>            
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" required minlength="6">
+
+            <label for="repetir">Repetir contraseña</label>
+            <input type="password" id="repetir" name="repetir" required minlength="6">
+
+            <input type="submit" value="Registrarse">
+        </form>
+
+        <p class="link">
+            ¿Olvidaste tu contraseña? <a href="#">Recupérala aquí</a><br>
+            ¿Ya tienes cuenta? <a href="#">Volver al inicio de sesión</a>
+        </p>
+    </main>
+       
+    <!-- MI FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-row">
+                <div class="footer-links">
+                    <h4>Contáctanos</h4>
+                    <ul>
+                        <li><a href="#">Sobre Udeconnect</a></li>
+                        <li><a href="#">Carreras y programas</a></li>
+                        <li><a href="#">Teléfonos</a></li>
+                        <li><a href="#">Correo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Dirección</h4>
+                    <ul>
+                        <li><a href="#">Avenida Quinta</a></li>
+                        <li><a href="#">Cali-Valle</a></li>
+                        <li><a href="#">Colombia</a></li>
+                        <li><a href="#">2025</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Investigaciones</a></li>
+                        <li><a href="#">Foros Internos</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Comunidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Síguenos</h4>
+                    <div class="social-link">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE VALIDACIÓN Y REDIRECCIÓN -->
+    <script>
+    document.getElementById("registroForm").addEventListener("submit", function(e) {
+        e.preventDefault(); // Evitar envío real
+
+        let nombre = document.getElementById("nombre").value.trim();
+        let correo = document.getElementById("correo").value.trim();
+        let rol = document.getElementById("rol").value;
+        let pass1 = document.getElementById("contrasena").value;
+        let pass2 = document.getElementById("repetir").value;
+
+        // Aqui se Validan las contraseñas
+        if (pass1 !== pass2) {
+            alert("Las contraseñas no coinciden.");
+            return;
+        }
+
+        // el Validador de correos por rol
+        const correosValidos = {
+            estudiante: "estudiante@educonnect.edu.co",
+            docente: "docente@educonnect.edu.co",
+            investigador: "investigador@educonnect.edu.co"
+        };
+
+        if (correo !== correosValidos[rol]) {
+            alert("El correo no coincide con el rol seleccionado.");
+            return;
+        }
+
+        // Validar contraseña fija y su respesctivo ejemplo
+        if (pass1 !== "123456789") {
+            alert("Contraseña incorrecta.");
+            return;
+        }
+
+        // Redirigir a la página de inicio
+        alert("Bienvenido, " + nombre);
+        window.location.href = "inicio.html";
+    });
+    </script>
+
+</body>
+</html>
